@@ -1,0 +1,750 @@
+=============== Oct 18, 2025 (UTC) ===============
+16:39:04.814376 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+16:39:04.853769 db@open opening
+16:39:04.871732 version@stat F·[] S·0B[] Sc·[]
+16:39:04.880631 db@janitor F·2 G·0
+16:39:04.881245 db@open done T·27.030802ms
+=============== Oct 18, 2025 (UTC) ===============
+16:41:10.595831 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+16:41:10.610502 version@stat F·[] S·0B[] Sc·[]
+16:41:10.611667 db@open opening
+16:41:10.615349 journal@recovery F·1
+16:41:10.626430 journal@recovery recovering @1
+16:41:10.649702 memdb@flush created L0@2 N·524 S·15KiB "loc..seq,v2":"version,v1"
+16:41:10.661415 version@stat F·[1] S·15KiB[15KiB] Sc·[0.25]
+16:41:10.724577 db@janitor F·3 G·0
+16:41:10.725396 db@open done T·113.056946ms
+17:47:39.067528 memdb@flush N·35986 S·3MiB
+17:47:39.403467 memdb@flush created L0@6 N·35986 S·649KiB "loc..seq,v526":"n:\xff..ong,v1110"
+17:47:39.404070 version@stat F·[2] S·664KiB[664KiB] Sc·[0.50]
+17:47:39.408686 memdb@flush committed F·1 T·340.304137ms
+17:47:39.412806 journal@remove removed @3
+17:48:09.289058 table@compaction L0·2 -> L1·0 S·664KiB Q·36827
+17:48:09.622092 table@build created L1@7 N·7574 S·260KiB "loc..seq,v526":"version,v1"
+17:48:09.622781 version@stat F·[0 1] S·260KiB[0B 260KiB] Sc·[0.00 0.00]
+17:48:09.627872 table@compaction committed F-1 S-404KiB Ke·0 D·28936 T·338.393861ms
+17:48:09.632088 table@remove removed @6
+18:32:58.586488 memdb@flush N·33662 S·3MiB
+18:32:58.944164 memdb@flush created L0@9 N·33662 S·569KiB "n:\x01..ing,v43798":"n:\xff..ong,v38561"
+18:32:58.944684 version@stat F·[1 1] S·829KiB[569KiB 260KiB] Sc·[0.25 0.00]
+18:32:58.950613 memdb@flush committed F·1 T·363.250978ms
+18:32:58.955856 journal@remove removed @5
+18:33:38.364573 table@compaction L0·1 -> L1·1 S·829KiB Q·70582
+18:33:39.381531 table@build created L1@10 N·10852 S·362KiB "loc..seq,v526":"version,v1"
+18:33:39.382249 version@stat F·[0 1] S·362KiB[0B 362KiB] Sc·[0.00 0.00]
+18:33:39.387253 table@compaction committed F-1 S-466KiB Ke·0 D·30384 T·1.020270397s
+18:33:39.391390 table@remove removed @9
+18:33:39.396019 table@remove removed @7
+19:28:10.113022 memdb@flush N·34925 S·3MiB
+19:28:10.716611 memdb@flush created L0@12 N·34925 S·590KiB "n:\x00..ail,v80207":"n:\xff..ong,v71183"
+19:28:10.717787 version@stat F·[1 1] S·953KiB[590KiB 362KiB] Sc·[0.25 0.00]
+19:28:10.726141 memdb@flush committed F·1 T·611.720117ms
+19:28:10.732565 journal@remove removed @8
+19:28:40.570341 table@compaction L0·1 -> L1·1 S·953KiB Q·105622
+19:28:41.258687 table@build created L1@13 N·14498 S·472KiB "loc..seq,v526":"version,v1"
+19:28:41.260226 version@stat F·[0 1] S·472KiB[0B 472KiB] Sc·[0.00 0.00]
+19:28:41.270919 table@compaction committed F-1 S-481KiB Ke·0 D·31279 T·699.368636ms
+19:28:41.281342 table@remove removed @12
+19:28:41.290301 table@remove removed @10
+20:08:21.991986 memdb@flush N·33324 S·3MiB
+20:08:22.726296 memdb@flush created L0@15 N·33324 S·553KiB "n:\x00..ail,v129763":"n:\xff..ong,v105214"
+20:08:22.727660 version@stat F·[1 1] S·1MiB[553KiB 472KiB] Sc·[0.25 0.00]
+20:08:22.741082 memdb@flush committed F·1 T·746.760426ms
+20:08:22.750550 journal@remove removed @11
+20:09:01.315300 table@compaction L0·1 -> L1·1 S·1MiB Q·138980
+20:09:01.802314 table@build created L1@16 N·16511 S·530KiB "loc..seq,v526":"version,v1"
+20:09:01.803235 version@stat F·[0 1] S·530KiB[0B 530KiB] Sc·[0.00 0.01]
+20:09:01.813709 table@compaction committed F-1 S-495KiB Ke·0 D·31311 T·497.487968ms
+20:09:01.819341 table@remove removed @15
+20:09:01.824671 table@remove removed @13
+=============== Oct 19, 2025 (UTC) ===============
+04:22:33.175709 memdb@flush N·33486 S·3MiB
+04:22:33.348188 memdb@flush created L0@18 N·33486 S·555KiB "n:\x02..ail,v167436":"n:\xff..ong,v138599"
+04:22:33.348561 version@stat F·[1 1] S·1MiB[555KiB 530KiB] Sc·[0.25 0.01]
+04:22:33.351132 memdb@flush committed F·1 T·174.475743ms
+04:22:33.353373 journal@remove removed @14
+04:23:01.450150 table@compaction L0·1 -> L1·1 S·1MiB Q·172004
+04:23:01.645985 table@build created L1@19 N·18167 S·576KiB "loc..seq,v526":"version,v1"
+04:23:01.646891 version@stat F·[0 1] S·576KiB[0B 576KiB] Sc·[0.00 0.01]
+04:23:01.651052 table@compaction committed F-1 S-509KiB Ke·0 D·31830 T·200.559923ms
+04:23:01.653308 table@remove removed @18
+04:23:01.655595 table@remove removed @16
+05:53:56.354485 memdb@flush N·37571 S·3MiB
+05:53:56.487498 memdb@flush created L0@21 N·37571 S·618KiB "n:\x00..ail,v207138":"n:\xff..ail,v205029"
+05:53:56.487965 version@stat F·[1 1] S·1MiB[618KiB 576KiB] Sc·[0.25 0.01]
+05:53:56.490721 memdb@flush committed F·1 T·128.437331ms
+05:53:56.495167 journal@remove removed @17
+05:54:44.450045 table@compaction L0·1 -> L1·1 S·1MiB Q·209661
+05:54:44.685267 table@build created L1@22 N·21302 S·672KiB "loc..seq,v526":"version,v1"
+05:54:44.685865 version@stat F·[0 1] S·672KiB[0B 672KiB] Sc·[0.00 0.01]
+05:54:44.688259 table@compaction committed F-1 S-522KiB Ke·0 D·34436 T·236.659374ms
+05:54:44.689904 table@remove removed @21
+05:54:44.691738 table@remove removed @19
+07:45:33.514891 memdb@flush N·38385 S·3MiB
+07:45:33.687266 memdb@flush created L0@24 N·38385 S·624KiB "n:\x00..ail,v211596":"n:\xff..ail,v221239"
+07:45:33.687658 version@stat F·[1 1] S·1MiB[624KiB 672KiB] Sc·[0.25 0.01]
+07:45:33.690504 memdb@flush committed F·1 T·174.687423ms
+07:45:33.693973 journal@remove removed @20
+07:46:11.766386 table@compaction L0·1 -> L1·1 S·1MiB Q·248191
+07:46:11.961409 table@build created L1@25 N·24983 S·799KiB "loc..seq,v526":"version,v1"
+07:46:11.961652 version@stat F·[0 1] S·799KiB[0B 799KiB] Sc·[0.00 0.01]
+07:46:11.964499 table@compaction committed F-1 S-497KiB Ke·0 D·34704 T·197.71535ms
+07:46:11.966913 table@remove removed @24
+07:46:11.969191 table@remove removed @22
+08:37:17.726326 memdb@flush N·35503 S·3MiB
+08:37:17.888806 memdb@flush created L0@27 N·35503 S·571KiB "n:\x01..ail,v282531":"n:\xff..ong,v249101"
+08:37:17.889125 version@stat F·[1 1] S·1MiB[571KiB 799KiB] Sc·[0.25 0.01]
+08:37:17.892385 memdb@flush committed F·1 T·165.549073ms
+08:37:17.895645 journal@remove removed @23
+08:37:59.989523 table@compaction L0·1 -> L1·1 S·1MiB Q·284116
+08:38:00.175037 table@build created L1@28 N·26970 S·871KiB "loc..seq,v526":"version,v1"
+08:38:00.175337 version@stat F·[0 1] S·871KiB[0B 871KiB] Sc·[0.00 0.01]
+08:38:00.177591 table@compaction committed F-1 S-499KiB Ke·0 D·33516 T·187.730671ms
+08:38:00.179827 table@remove removed @27
+08:38:00.181871 table@remove removed @25
+09:14:17.396983 memdb@flush N·33678 S·3MiB
+09:14:17.558914 memdb@flush created L0@30 N·33678 S·542KiB "n:\x01..ail,v310654":"n:\xff..ong,v308000"
+09:14:17.559280 version@stat F·[1 1] S·1MiB[542KiB 871KiB] Sc·[0.25 0.01]
+09:14:17.562579 memdb@flush committed F·1 T·164.763931ms
+09:14:17.565335 journal@remove removed @26
+09:14:45.870250 table@compaction L0·1 -> L1·1 S·1MiB Q·317518
+09:14:46.147085 table@build created L1@31 N·28041 S·904KiB "loc..seq,v526":"version,v1"
+09:14:46.147522 version@stat F·[0 1] S·904KiB[0B 904KiB] Sc·[0.00 0.01]
+09:14:46.150874 table@compaction committed F-1 S-509KiB Ke·0 D·32607 T·280.025175ms
+09:14:46.153510 table@remove removed @30
+09:14:46.156450 table@remove removed @28
+10:03:00.535552 memdb@flush N·34685 S·3MiB
+10:03:01.147908 memdb@flush created L0@33 N·34685 S·609KiB "n:\x00..ing,v340706":"n:\xff..ong,v317162"
+10:03:01.149246 version@stat F·[1 1] S·1MiB[609KiB 904KiB] Sc·[0.25 0.01]
+10:03:01.158629 memdb@flush committed F·1 T·621.343251ms
+10:03:01.165917 journal@remove removed @29
+10:03:38.871921 table@compaction L0·1 -> L1·1 S·1MiB Q·352388
+10:03:39.613426 table@build created L1@34 N·30896 S·993KiB "loc..seq,v526":"version,v1"
+10:03:39.614171 version@stat F·[0 1] S·993KiB[0B 993KiB] Sc·[0.00 0.01]
+10:03:39.620584 table@compaction committed F-1 S-520KiB Ke·0 D·31830 T·747.538017ms
+10:03:39.624512 table@remove removed @33
+10:03:39.628221 table@remove removed @31
+10:38:31.536242 memdb@flush N·33734 S·3MiB
+10:38:32.168274 memdb@flush created L0@36 N·33734 S·574KiB "n:\x02..ing,v355618":"n:\xff..ong,v353279"
+10:38:32.169295 version@stat F·[1 1] S·1MiB[574KiB 993KiB] Sc·[0.25 0.01]
+10:38:32.178698 memdb@flush committed F·1 T·640.052223ms
+10:38:32.185469 journal@remove removed @32
+10:38:56.743868 table@compaction L0·1 -> L1·1 S·1MiB Q·385871
+10:38:57.295389 table@build created L1@37 N·32608 S·1MiB "loc..seq,v526":"version,v1"
+10:38:57.295787 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+10:38:57.300059 table@compaction committed F-1 S-522KiB Ke·0 D·32022 T·555.544484ms
+10:38:57.303402 table@remove removed @36
+10:38:57.307358 table@remove removed @34
+11:13:05.201248 memdb@flush N·33761 S·3MiB
+11:13:05.739722 memdb@flush created L0@39 N·33761 S·569KiB "n:\x00..ing,v396262":"n:\xff..ong,v386258"
+11:13:05.740203 version@stat F·[1 1] S·1MiB[569KiB 1MiB] Sc·[0.25 0.01]
+11:13:05.744994 memdb@flush committed F·1 T·542.834702ms
+11:13:05.749632 journal@remove removed @35
+11:13:17.367305 table@compaction L0·1 -> L1·1 S·1MiB Q·419336
+11:13:17.980892 table@build created L1@40 N·34265 S·1MiB "loc..seq,v526":"version,v1"
+11:13:17.981399 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+11:13:17.985962 table@compaction committed F-1 S-515KiB Ke·0 D·32104 T·617.613638ms
+11:13:17.989738 table@remove removed @39
+11:13:17.993216 table@remove removed @37
+11:48:33.578389 memdb@flush N·33543 S·3MiB
+11:48:34.118484 memdb@flush created L0@42 N·33543 S·571KiB "n:\x01..ail,v452680":"n:\xff..ong,v419762"
+11:48:34.119592 version@stat F·[1 1] S·1MiB[571KiB 1MiB] Sc·[0.25 0.01]
+11:48:34.128583 memdb@flush committed F·1 T·548.951376ms
+11:48:34.136754 journal@remove removed @38
+11:48:59.054662 table@compaction L0·1 -> L1·1 S·1MiB Q·453135
+11:48:59.717844 table@build created L1@43 N·35989 S·1MiB "loc..seq,v526":"version,v1"
+11:48:59.718381 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+11:48:59.722512 table@compaction committed F-1 S-517KiB Ke·0 D·31819 T·667.189322ms
+11:48:59.726663 table@remove removed @42
+11:48:59.731796 table@remove removed @40
+13:09:21.670192 memdb@flush N·33897 S·3MiB
+13:09:21.872885 memdb@flush created L0@45 N·33897 S·556KiB "n:\x01..ail,v461850":"n:\xff..ong,v453141"
+13:09:21.873191 version@stat F·[1 1] S·1MiB[556KiB 1MiB] Sc·[0.25 0.01]
+13:09:21.876556 memdb@flush committed F·1 T·205.742335ms
+13:09:21.879658 journal@remove removed @41
+13:09:40.681206 table@compaction L0·1 -> L1·1 S·1MiB Q·487084
+13:09:40.891570 table@build created L1@46 N·36998 S·1MiB "loc..seq,v526":"version,v1"
+13:09:40.891829 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+13:09:40.894412 table@compaction committed F-1 S-527KiB Ke·0 D·32888 T·212.699573ms
+13:09:40.897982 table@remove removed @45
+13:09:40.901931 table@remove removed @43
+13:45:23.737813 memdb@flush N·33626 S·3MiB
+13:45:23.934890 memdb@flush created L0@48 N·33626 S·544KiB "n:\x02..ail,v519868":"n:\xff..ing,v503443"
+13:45:23.935243 version@stat F·[1 1] S·1MiB[544KiB 1MiB] Sc·[0.25 0.01]
+13:45:23.938139 memdb@flush committed F·1 T·199.616333ms
+13:45:23.941397 journal@remove removed @44
+13:45:47.746068 table@compaction L0·1 -> L1·1 S·1MiB Q·520343
+13:45:48.241228 table@build created L1@49 N·37759 S·1MiB "loc..seq,v526":"version,v1"
+13:45:48.241502 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+13:45:48.244454 table@compaction committed F-1 S-521KiB Ke·0 D·32865 T·496.734144ms
+13:45:48.249172 table@remove removed @48
+13:45:48.252486 table@remove removed @46
+14:21:47.002960 memdb@flush N·33564 S·3MiB
+14:21:47.181185 memdb@flush created L0@51 N·33564 S·539KiB "n:\x02..ail,v523733":"n:\xff..ong,v520303"
+14:21:47.181537 version@stat F·[1 1] S·1MiB[539KiB 1MiB] Sc·[0.25 0.01]
+14:21:47.184314 memdb@flush committed F·1 T·176.837528ms
+14:21:47.188334 journal@remove removed @47
+14:22:08.005687 table@compaction L0·1 -> L1·1 S·1MiB Q·554038
+14:22:08.357475 table@build created L1@52 N·38435 S·1MiB "loc..seq,v526":"version,v1"
+14:22:08.358016 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+14:22:08.360992 table@compaction committed F-1 S-518KiB Ke·0 D·32888 T·354.925034ms
+14:22:08.363703 table@remove removed @51
+14:22:08.366739 table@remove removed @49
+14:59:27.739797 memdb@flush N·33480 S·3MiB
+14:59:27.898215 memdb@flush created L0@54 N·33480 S·523KiB "n:\t..:v4,v587135":"n:\xff..ing,v572834"
+14:59:27.898525 version@stat F·[1 1] S·1MiB[523KiB 1MiB] Sc·[0.25 0.01]
+14:59:27.901072 memdb@flush committed F·1 T·160.658519ms
+14:59:27.904196 journal@remove removed @50
+15:00:05.001383 table@compaction L0·1 -> L1·1 S·1MiB Q·588023
+15:00:05.288471 table@build created L1@55 N·38836 S·1MiB "loc..seq,v526":"version,v1"
+15:00:05.289120 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+15:00:05.292903 table@compaction committed F-1 S-510KiB Ke·0 D·33079 T·290.88443ms
+15:00:05.295816 table@remove removed @54
+15:00:05.299306 table@remove removed @52
+15:37:58.101215 memdb@flush N·33647 S·3MiB
+15:37:58.263198 memdb@flush created L0@57 N·33647 S·535KiB "n:\t..:v4,v620693":"n:\xff..ong,v588035"
+15:37:58.263554 version@stat F·[1 1] S·1MiB[535KiB 1MiB] Sc·[0.25 0.01]
+15:37:58.268417 memdb@flush committed F·1 T·166.53168ms
+15:37:58.271651 journal@remove removed @53
+15:38:21.240980 table@compaction L0·1 -> L1·1 S·1MiB Q·621168
+15:38:21.493852 table@build created L1@58 N·39464 S·1MiB "loc..seq,v526":"version,v1"
+15:38:21.494127 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+15:38:21.496393 table@compaction committed F-1 S-515KiB Ke·0 D·33019 T·254.947635ms
+15:38:21.498401 table@remove removed @57
+15:38:21.501153 table@remove removed @55
+16:08:25.680814 db@close closing
+16:08:26.302618 db@close done T·621.792358ms
+=============== Oct 26, 2025 (UTC) ===============
+05:10:14.167872 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+05:10:14.210753 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+05:10:14.213239 db@open opening
+05:10:14.219964 journal@recovery F·1
+05:10:14.233711 journal@recovery recovering @56
+05:10:14.878149 memdb@flush created L0@59 N·23587 S·400KiB "n:\x02..ail,v644038":"n:\xff..ong,v635649"
+05:10:14.913974 version@stat F·[1 1] S·1MiB[400KiB 1MiB] Sc·[0.25 0.01]
+05:10:15.011292 db@janitor F·5 G·1
+05:10:15.012696 db@janitor removing table-2
+05:10:15.017953 db@open done T·803.714437ms
+05:10:15.502721 table@compaction L0·1 -> L1·1 S·1MiB Q·644571
+05:10:17.243653 table@build created L1@62 N·40149 S·1MiB "loc..seq,v526":"version,v1"
+05:10:17.244480 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+05:10:17.251818 table@compaction committed F-1 S-380KiB Ke·0 D·22902 T·1.746726152s
+05:10:17.257942 table@remove removed @58
+06:06:31.572914 memdb@flush N·34647 S·3MiB
+06:06:31.737222 memdb@flush created L0@64 N·34647 S·635KiB "loc..seq,v644571":"n:\xff..ong,v658058"
+06:06:31.737529 version@stat F·[1 1] S·1MiB[635KiB 1MiB] Sc·[0.25 0.01]
+06:06:31.742374 memdb@flush committed F·1 T·168.824189ms
+06:06:31.745223 journal@remove removed @60
+06:07:01.064705 table@compaction L0·1 -> L1·1 S·1MiB Q·679507
+06:07:01.484839 table@build created L1@65 N·43813 S·1MiB "loc..seq,v644571":"version,v1"
+06:07:01.485158 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+06:07:01.487452 table@compaction committed F-1 S-505KiB Ke·0 D·30983 T·422.325219ms
+06:07:01.489802 table@remove removed @64
+06:07:01.492564 table@remove removed @62
+06:26:25.914176 memdb@flush N·46732 S·3MiB
+06:26:26.087095 memdb@flush created L0@67 N·46732 S·1MiB "n:\x00..ail,d681958":"n:\xff..ong,d712604"
+06:26:26.087577 version@stat F·[1 1] S·2MiB[1MiB 1MiB] Sc·[0.25 0.01]
+06:26:26.093602 memdb@flush committed F·1 T·178.798131ms
+06:26:26.097166 journal@remove removed @63
+06:26:49.994697 table@compaction L0·1 -> L1·1 S·2MiB Q·726256
+06:26:50.222921 table@build created L1@68 N·15225 S·587KiB "loc..seq,v644571":"version,v1"
+06:26:50.223219 version@stat F·[0 1] S·587KiB[0B 587KiB] Sc·[0.00 0.01]
+06:26:50.227256 table@compaction committed F-1 S-1MiB Ke·0 D·75320 T·231.685709ms
+06:26:50.231027 table@remove removed @67
+06:26:50.234376 table@remove removed @65
+07:09:39.578890 memdb@flush N·33615 S·3MiB
+07:09:39.815320 memdb@flush created L0@70 N·33615 S·594KiB "n:\x02..:v4,v759405":"n:\xff..ong,v726258"
+07:09:39.815851 version@stat F·[1 1] S·1MiB[594KiB 587KiB] Sc·[0.25 0.01]
+07:09:39.821477 memdb@flush committed F·1 T·241.7636ms
+07:09:39.824905 journal@remove removed @66
+07:09:54.126821 table@compaction L0·1 -> L1·1 S·1MiB Q·759906
+07:09:54.526682 table@build created L1@71 N·19069 S·710KiB "loc..seq,v644571":"version,v1"
+07:09:54.527462 version@stat F·[0 1] S·710KiB[0B 710KiB] Sc·[0.00 0.01]
+07:09:54.532270 table@compaction committed F-1 S-471KiB Ke·0 D·29771 T·404.496533ms
+07:09:54.536114 table@remove removed @70
+07:09:54.541612 table@remove removed @68
+08:09:13.377594 memdb@flush N·34958 S·3MiB
+08:09:13.568213 memdb@flush created L0@73 N·34958 S·615KiB "n:\x01..ing,v786758":"n:\xff..ong,v761767"
+08:09:13.568643 version@stat F·[1 1] S·1MiB[615KiB 710KiB] Sc·[0.25 0.01]
+08:09:13.570833 memdb@flush committed F·1 T·192.73558ms
+08:09:13.573259 journal@remove removed @69
+08:09:25.599159 table@compaction L0·1 -> L1·1 S·1MiB Q·794618
+08:09:25.826791 table@build created L1@74 N·23445 S·849KiB "loc..seq,v644571":"version,v1"
+08:09:25.827282 version@stat F·[0 1] S·849KiB[0B 849KiB] Sc·[0.00 0.01]
+08:09:25.829818 table@compaction committed F-1 S-476KiB Ke·0 D·30582 T·230.083991ms
+08:09:25.831561 table@remove removed @73
+08:09:25.833932 table@remove removed @71
+08:54:25.812818 memdb@flush N·33264 S·3MiB
+08:54:25.969268 memdb@flush created L0@76 N·33264 S·574KiB "n:\x00..ing,v817610":"n:\xff..ong,v794599"
+08:54:25.969559 version@stat F·[1 1] S·1MiB[574KiB 849KiB] Sc·[0.25 0.01]
+08:54:25.971888 memdb@flush committed F·1 T·158.554177ms
+08:54:25.974156 journal@remove removed @72
+08:55:05.197679 table@compaction L0·1 -> L1·1 S·1MiB Q·828484
+08:55:05.438525 table@build created L1@77 N·26758 S·949KiB "loc..seq,v644571":"version,v1"
+08:55:05.438744 version@stat F·[0 1] S·949KiB[0B 949KiB] Sc·[0.00 0.01]
+08:55:05.441018 table@compaction committed F-1 S-474KiB Ke·0 D·29951 T·242.843014ms
+08:55:05.442555 table@remove removed @76
+08:55:05.444671 table@remove removed @74
+09:36:03.517796 memdb@flush N·32479 S·3MiB
+09:36:03.668038 memdb@flush created L0@79 N·32479 S·547KiB "n:\x00..ail,v853322":"n:\xff..ong,v828840"
+09:36:03.668474 version@stat F·[1 1] S·1MiB[547KiB 949KiB] Sc·[0.25 0.01]
+09:36:03.670553 memdb@flush committed F·1 T·152.313984ms
+09:36:03.672981 journal@remove removed @75
+09:36:37.288694 table@compaction L0·1 -> L1·1 S·1MiB Q·860800
+09:36:37.550764 table@build created L1@80 N·28803 S·1013KiB "loc..seq,v644571":"version,v1"
+09:36:37.550992 version@stat F·[0 1] S·1013KiB[0B 1013KiB] Sc·[0.00 0.01]
+09:36:37.552941 table@compaction committed F-1 S-484KiB Ke·0 D·30434 T·261.634911ms
+09:36:37.554523 table@remove removed @79
+09:36:37.556423 table@remove removed @77
+10:15:59.649428 memdb@flush N·32485 S·3MiB
+10:15:59.790421 memdb@flush created L0@82 N·32485 S·544KiB "n:\x04..ing,v865993":"n:\xff..ong,v862823"
+10:15:59.790667 version@stat F·[1 1] S·1MiB[544KiB 1013KiB] Sc·[0.25 0.01]
+10:15:59.793281 memdb@flush committed F·1 T·143.259744ms
+10:15:59.795886 journal@remove removed @78
+10:16:37.879198 table@compaction L0·1 -> L1·1 S·1MiB Q·893259
+10:16:38.062255 table@build created L1@83 N·30814 S·1MiB "loc..seq,v644571":"version,v1"
+10:16:38.062489 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+10:16:38.064464 table@compaction committed F-1 S-484KiB Ke·0 D·30474 T·184.612397ms
+10:16:38.066224 table@remove removed @82
+10:16:38.067796 table@remove removed @80
+10:56:35.558842 memdb@flush N·32318 S·3MiB
+10:56:36.153005 memdb@flush created L0@85 N·32318 S·539KiB "n:\x02..ing,v894434":"n:\xff..ong,v894028"
+10:56:36.153926 version@stat F·[1 1] S·1MiB[539KiB 1MiB] Sc·[0.25 0.01]
+10:56:36.162618 memdb@flush committed F·1 T·602.375896ms
+10:56:36.169862 journal@remove removed @81
+10:57:07.922963 table@compaction L0·1 -> L1·1 S·1MiB Q·925505
+10:57:08.498849 table@build created L1@86 N·32324 S·1MiB "loc..seq,v644571":"version,v1"
+10:57:08.499516 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+10:57:08.503726 table@compaction committed F-1 S-494KiB Ke·0 D·30808 T·579.659264ms
+10:57:08.508081 table@remove removed @85
+10:57:08.511689 table@remove removed @83
+11:37:04.159770 memdb@flush N·32083 S·3MiB
+11:37:04.727595 memdb@flush created L0@88 N·32083 S·532KiB "n:\x00..ing,v949723":"n:\xff..ong,v925129"
+11:37:04.728668 version@stat F·[1 1] S·1MiB[532KiB 1MiB] Sc·[0.25 0.01]
+11:37:04.736124 memdb@flush committed F·1 T·575.620895ms
+11:37:04.742432 journal@remove removed @84
+11:37:26.527049 table@compaction L0·1 -> L1·1 S·1MiB Q·957230
+11:37:27.337191 table@build created L1@89 N·33381 S·1MiB "loc..seq,v644571":"version,v1"
+11:37:27.339122 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+11:37:27.350155 table@compaction committed F-1 S-502KiB Ke·0 D·31026 T·821.126515ms
+11:37:27.361329 table@remove removed @88
+11:37:27.369939 table@remove removed @86
+12:17:56.956080 memdb@flush N·32082 S·3MiB
+12:17:57.218380 memdb@flush created L0@91 N·32082 S·533KiB "n:\x01..ail,v975648":"n:\xff..ail,v967597"
+12:17:57.218689 version@stat F·[1 1] S·1MiB[533KiB 1MiB] Sc·[0.25 0.01]
+12:17:57.221435 memdb@flush committed F·1 T·264.199822ms
+12:17:57.224834 journal@remove removed @87
+12:18:26.561995 table@compaction L0·1 -> L1·1 S·1MiB Q·989722
+12:18:27.051310 table@build created L1@92 N·34390 S·1MiB "loc..seq,v644571":"version,v1"
+12:18:27.051995 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+12:18:27.058046 table@compaction committed F-1 S-502KiB Ke·0 D·31073 T·495.360128ms
+12:18:27.064325 table@remove removed @91
+12:18:27.071023 table@remove removed @89
+13:00:44.245642 memdb@flush N·32042 S·3MiB
+13:00:44.429858 memdb@flush created L0@94 N·32042 S·532KiB "n:\x00..ail,v996868":"n:\xff..ong,v999398"
+13:00:44.430126 version@stat F·[1 1] S·1MiB[532KiB 1MiB] Sc·[0.25 0.01]
+13:00:44.432600 memdb@flush committed F·1 T·186.310122ms
+13:00:44.434825 journal@remove removed @90
+13:01:19.829298 table@compaction L0·1 -> L1·1 S·1MiB Q·1021911
+13:01:20.149209 table@build created L1@95 N·35271 S·1MiB "loc..seq,v644571":"version,v1"
+13:01:20.149485 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+13:01:20.151979 table@compaction committed F-1 S-505KiB Ke·0 D·31161 T·322.192829ms
+13:01:20.154292 table@remove removed @94
+13:01:20.156528 table@remove removed @92
+13:47:00.302408 memdb@flush N·32955 S·3MiB
+13:47:00.467638 memdb@flush created L0@97 N·32955 S·557KiB "n:\x00..ail,v1053044":"n:\xff..ail,v1042852"
+13:47:00.468017 version@stat F·[1 1] S·1MiB[557KiB 1MiB] Sc·[0.25 0.01]
+13:47:00.471300 memdb@flush committed F·1 T·168.146343ms
+13:47:00.473429 journal@remove removed @93
+13:47:32.085565 table@compaction L0·1 -> L1·1 S·1MiB Q·1054708
+13:47:32.352808 table@build created L1@98 N·36711 S·1MiB "loc..seq,v644571":"version,v1"
+13:47:32.353023 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+13:47:32.355171 table@compaction committed F-1 S-513KiB Ke·0 D·31515 T·269.05404ms
+13:47:32.356848 table@remove removed @97
+13:47:32.359392 table@remove removed @95
+14:31:09.796788 memdb@flush N·32488 S·3MiB
+14:31:09.967135 memdb@flush created L0@100 N·32488 S·538KiB "n:\x00..ail,v1060618":"n:\xff..ail,v1070474"
+14:31:09.967378 version@stat F·[1 1] S·1MiB[538KiB 1MiB] Sc·[0.25 0.01]
+14:31:09.969224 memdb@flush committed F·1 T·171.657709ms
+14:31:09.972061 journal@remove removed @96
+14:31:18.609733 table@compaction L0·1 -> L1·1 S·1MiB Q·1086844
+14:31:18.856513 table@build created L1@101 N·37768 S·1MiB "loc..seq,v644571":"version,v1"
+14:31:18.857064 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+14:31:18.858987 table@compaction committed F-1 S-506KiB Ke·0 D·31431 T·245.51489ms
+14:31:18.860766 table@remove removed @100
+14:31:18.862773 table@remove removed @98
+15:14:10.397079 memdb@flush N·32149 S·3MiB
+15:14:10.566411 memdb@flush created L0@103 N·32149 S·534KiB "n:\x02..ail,v1099107":"n:\xff..ail,v1094017"
+15:14:10.566688 version@stat F·[1 1] S·1MiB[534KiB 1MiB] Sc·[0.25 0.01]
+15:14:10.570094 memdb@flush committed F·1 T·172.318824ms
+15:14:10.571656 journal@remove removed @99
+15:14:43.547798 table@compaction L0·1 -> L1·1 S·1MiB Q·1119513
+15:14:43.804517 table@build created L1@104 N·38607 S·1MiB "loc..seq,v644571":"version,v1"
+15:14:43.804752 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+15:14:43.807321 table@compaction committed F-1 S-511KiB Ke·0 D·31310 T·259.011322ms
+15:14:43.809362 table@remove removed @103
+15:14:43.812254 table@remove removed @101
+15:55:39.773538 memdb@flush N·31935 S·3MiB
+15:55:39.931506 memdb@flush created L0@106 N·31935 S·517KiB "n:\x00..ail,v1145897":"n:\xff..ail,v1128661"
+15:55:39.931715 version@stat F·[1 1] S·1MiB[517KiB 1MiB] Sc·[0.25 0.01]
+15:55:39.934259 memdb@flush committed F·1 T·160.284815ms
+15:55:39.936773 journal@remove removed @102
+15:56:05.040648 table@compaction L0·1 -> L1·1 S·1MiB Q·1151119
+15:56:05.314603 table@build created L1@107 N·39051 S·1MiB "loc..seq,v644571":"version,v1"
+15:56:05.314810 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+15:56:05.317222 table@compaction committed F-1 S-499KiB Ke·0 D·31491 T·276.012178ms
+15:56:05.318612 table@remove removed @106
+15:56:05.320831 table@remove removed @104
+16:42:24.994266 memdb@flush N·32546 S·3MiB
+16:42:25.328679 memdb@flush created L0@109 N·32546 S·534KiB "n:\x01..ail,v1173682":"n:\xff..ong,v1160170"
+16:42:25.329163 version@stat F·[1 1] S·1MiB[534KiB 1MiB] Sc·[0.25 0.01]
+16:42:25.333063 memdb@flush committed F·1 T·337.607998ms
+16:42:25.336778 journal@remove removed @105
+16:42:51.667346 table@compaction L0·1 -> L1·1 S·1MiB Q·1183713
+16:42:52.400044 table@build created L1@110 N·39762 S·1MiB "loc..seq,v644571":"version,v1"
+16:42:52.400671 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+16:42:52.405497 table@compaction committed F-1 S-514KiB Ke·0 D·31835 T·736.369378ms
+16:42:52.409416 table@remove removed @109
+16:42:52.414910 table@remove removed @107
+18:01:46.988395 memdb@flush N·33261 S·3MiB
+18:01:47.345647 memdb@flush created L0@112 N·33261 S·555KiB "n:\x01..ing,v1203362":"n:\xff..ail,v1185804"
+18:01:47.346295 version@stat F·[1 1] S·1MiB[555KiB 1MiB] Sc·[0.25 0.01]
+18:01:47.351189 memdb@flush committed F·1 T·361.702117ms
+18:01:47.354779 journal@remove removed @108
+18:02:24.429722 table@compaction L0·1 -> L1·1 S·1MiB Q·1217101
+18:02:25.492782 table@build created L1@113 N·40918 S·1MiB "loc..seq,v644571":"version,v1"
+18:02:25.493304 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+18:02:25.499240 table@compaction committed F-1 S-513KiB Ke·0 D·32105 T·868.77861ms
+18:02:25.502333 table@remove removed @112
+18:02:25.505509 table@remove removed @110
+18:56:07.370835 memdb@flush N·34907 S·3MiB
+18:56:07.797453 memdb@flush created L0@115 N·34907 S·628KiB "n:\x00..ong,v1245576":"n:\xff..ong,v1227988"
+18:56:07.798213 version@stat F·[1 1] S·1MiB[628KiB 1MiB] Sc·[0.25 0.01]
+18:56:07.822240 memdb@flush committed F·1 T·449.918129ms
+18:56:07.828028 journal@remove removed @111
+18:56:44.046773 table@compaction L0·1 -> L1·1 S·1MiB Q·1252110
+18:56:44.637929 table@build created L1@116 N·43919 S·1MiB "loc..seq,v644571":"version,v1"
+18:56:44.638347 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+18:56:44.641340 table@compaction committed F-1 S-548KiB Ke·0 D·31906 T·593.730742ms
+18:56:44.643971 table@remove removed @115
+18:56:44.646883 table@remove removed @113
+19:42:58.227576 memdb@flush N·34515 S·3MiB
+19:42:58.415373 memdb@flush created L0@118 N·34515 S·614KiB "n:\x00..ing,v1269262":"n:\xff..ail,v1254384"
+19:42:58.415710 version@stat F·[1 1] S·2MiB[614KiB 1MiB] Sc·[0.25 0.01]
+19:42:58.418421 memdb@flush committed F·1 T·190.098382ms
+19:42:58.420335 journal@remove removed @114
+19:43:26.808896 table@compaction L0·1 -> L1·1 S·2MiB Q·1286146
+19:43:27.141038 table@build created L1@119 N·46387 S·1MiB "loc..seq,v644571":"version,v1"
+19:43:27.141279 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+19:43:27.143405 table@compaction committed F-1 S-549KiB Ke·0 D·32047 T·334.011991ms
+19:43:27.145839 table@remove removed @118
+19:43:27.148361 table@remove removed @116
+20:33:07.440713 memdb@flush N·34906 S·3MiB
+20:33:07.631073 memdb@flush created L0@121 N·34906 S·618KiB "n:\x00..ail,v1315323":"n:\xff..ail,v1302692"
+20:33:07.631497 version@stat F·[1 1] S·2MiB[618KiB 1MiB] Sc·[0.25 0.01]
+20:33:07.634442 memdb@flush committed F·1 T·192.953848ms
+20:33:07.637689 journal@remove removed @117
+20:33:59.029218 table@compaction L0·1 -> L1·1 S·2MiB Q·1321550
+20:33:59.368422 table@build created L1@122 N·48799 S·1MiB "loc..seq,v644571":"version,v1"
+20:33:59.368760 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.02]
+20:33:59.371324 table@compaction committed F-1 S-552KiB Ke·0 D·32494 T·340.671596ms
+20:33:59.373031 table@remove removed @121
+20:33:59.375583 table@remove removed @119
+=============== Oct 27, 2025 (UTC) ===============
+06:39:35.449344 memdb@flush N·34484 S·3MiB
+06:39:35.618130 memdb@flush created L0@124 N·34484 S·609KiB "n:\x00..ail,v1323571":"n:\xff..ail,v1331004"
+06:39:35.618378 version@stat F·[1 1] S·2MiB[609KiB 1MiB] Sc·[0.25 0.02]
+06:39:35.622343 memdb@flush committed F·1 T·172.130291ms
+06:39:35.629605 journal@remove removed @120
+06:40:10.379849 table@compaction L0·1 -> L1·1 S·2MiB Q·1355995
+06:40:10.752563 table@build created L1@125 N·50175 S·1MiB "loc..seq,v644571":"version,v1"
+06:40:10.752998 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.02]
+06:40:10.757605 table@compaction committed F-1 S-569KiB Ke·0 D·33108 T·376.942724ms
+06:40:10.763177 table@remove removed @124
+06:40:10.766940 table@remove removed @122
+07:17:40.879061 memdb@flush N·37451 S·3MiB
+07:17:41.079756 memdb@flush created L0@127 N·37451 S·719KiB "n:\x00..ing,v1356025":"n:\xff..ong,v1359415"
+07:17:41.079994 version@stat F·[1 1] S·2MiB[719KiB 1MiB] Sc·[0.25 0.02]
+07:17:41.082713 memdb@flush committed F·1 T·203.260561ms
+07:17:41.085283 journal@remove removed @123
+07:17:58.297921 table@compaction L0·1 -> L1·1 S·2MiB Q·1394245
+07:17:58.661275 table@build created L1@128 N·41019 S·1MiB "loc..seq,v644571":"version,v1"
+07:17:58.661535 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+07:17:58.664161 table@compaction committed F-1 S-973KiB Ke·0 D·46607 T·365.331464ms
+07:17:58.666148 table@remove removed @127
+07:17:58.668942 table@remove removed @125
+09:02:43.589704 memdb@flush N·40236 S·3MiB
+09:02:44.496381 memdb@flush created L0@130 N·40236 S·729KiB "n:\x00..ing,d1423409":"n:\xff..ong,v1395232"
+09:02:44.497638 version@stat F·[1 1] S·2MiB[729KiB 1MiB] Sc·[0.25 0.01]
+09:02:44.511115 memdb@flush committed F·1 T·918.950935ms
+09:02:44.520543 journal@remove removed @126
+09:03:27.635246 table@compaction L0·1 -> L1·1 S·2MiB Q·1433365
+09:03:28.424937 table@build created L1@131 N·35378 S·1MiB "loc..seq,v644571":"version,v1"
+09:03:28.426736 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+09:03:28.449655 table@compaction committed F-1 S-872KiB Ke·0 D·45877 T·813.979446ms
+09:03:28.458851 table@remove removed @130
+09:03:28.468120 table@remove removed @128
+14:40:09.145859 memdb@flush N·43026 S·3MiB
+14:40:09.376920 memdb@flush created L0@133 N·43026 S·804KiB "n:\x00..ail,v1433712":"n:\xff..ong,d1463411"
+14:40:09.377297 version@stat F·[1 1] S·1MiB[804KiB 1MiB] Sc·[0.25 0.01]
+14:40:09.381637 memdb@flush committed F·1 T·234.694598ms
+14:40:09.385182 journal@remove removed @129
+14:41:01.687120 table@compaction L0·1 -> L1·1 S·1MiB Q·1476704
+14:41:02.364900 table@build created L1@134 N·30720 S·1MiB "loc..seq,v644571":"version,v1"
+14:41:02.365583 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+14:41:02.370027 table@compaction committed F-1 S-918KiB Ke·0 D·47684 T·681.952998ms
+14:41:02.374582 table@remove removed @133
+14:41:02.378762 table@remove removed @131
+16:30:39.227565 memdb@flush N·36662 S·3MiB
+16:30:39.386394 memdb@flush created L0@136 N·36662 S·665KiB "n:\x00..ing,v1486638":"n:\xff..ong,v1478493"
+16:30:39.386935 version@stat F·[1 1] S·1MiB[665KiB 1MiB] Sc·[0.25 0.01]
+16:30:39.389313 memdb@flush committed F·1 T·160.988002ms
+16:30:39.391947 journal@remove removed @132
+16:31:02.028766 table@compaction L0·1 -> L1·1 S·1MiB Q·1512901
+16:31:02.372406 table@build created L1@137 N·34085 S·1MiB "loc..seq,v644571":"version,v1"
+16:31:02.373118 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+16:31:02.383814 table@compaction committed F-1 S-568KiB Ke·0 D·33297 T·354.480159ms
+16:31:02.386770 table@remove removed @136
+16:31:02.389832 table@remove removed @134
+17:27:04.037029 memdb@flush N·36211 S·3MiB
+17:27:04.188172 memdb@flush created L0@139 N·36211 S·658KiB "n:\x00..ail,v1528807":"n:\xff..ong,v1536301"
+17:27:04.188423 version@stat F·[1 1] S·1MiB[658KiB 1MiB] Sc·[0.25 0.01]
+17:27:04.191413 memdb@flush committed F·1 T·153.857276ms
+17:27:04.216842 journal@remove removed @135
+17:27:33.172325 table@compaction L0·1 -> L1·1 S·1MiB Q·1549186
+17:27:33.437566 table@build created L1@140 N·38305 S·1MiB "loc..seq,v644571":"version,v1"
+17:27:33.439262 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+17:27:33.442881 table@compaction committed F-1 S-527KiB Ke·0 D·31991 T·270.278681ms
+17:27:33.444898 table@remove removed @139
+17:27:33.446962 table@remove removed @137
+18:07:25.914973 memdb@flush N·34050 S·3MiB
+18:07:26.106763 memdb@flush created L0@142 N·34050 S·606KiB "n:\x01..ing,d1579203":"n:\xff..ail,v1574270"
+18:07:26.107077 version@stat F·[1 1] S·1MiB[606KiB 1MiB] Sc·[0.25 0.01]
+18:07:26.109821 memdb@flush committed F·1 T·194.184206ms
+18:07:26.113212 journal@remove removed @138
+18:08:00.003928 table@compaction L0·1 -> L1·1 S·1MiB Q·1583596
+18:08:00.296399 table@build created L1@143 N·40558 S·1MiB "loc..seq,v644571":"version,v1"
+18:08:00.296629 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+18:08:00.299431 table@compaction committed F-1 S-538KiB Ke·0 D·31797 T·294.583819ms
+18:08:00.301717 table@remove removed @142
+18:08:00.304169 table@remove removed @140
+=============== Oct 28, 2025 (UTC) ===============
+10:03:38.507007 memdb@flush N·35956 S·3MiB
+10:03:39.430154 memdb@flush created L0@145 N·35956 S·604KiB "n:\x00..ail,d1618008":"n:\xff..ail,v1596703"
+10:03:39.431844 version@stat F·[1 1] S·1MiB[604KiB 1MiB] Sc·[0.25 0.01]
+10:03:39.445923 memdb@flush committed F·1 T·935.954061ms
+10:03:39.454580 journal@remove removed @141
+10:04:30.631705 table@compaction L0·1 -> L1·1 S·1MiB Q·1629425
+10:04:31.424254 table@build created L1@146 N·41920 S·1MiB "loc..seq,v644571":"version,v1"
+10:04:31.425321 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+10:04:31.430743 table@compaction committed F-1 S-567KiB Ke·0 D·34594 T·797.745624ms
+10:04:31.435174 table@remove removed @145
+10:04:31.439115 table@remove removed @143
+13:50:36.367314 memdb@flush N·42220 S·3MiB
+13:50:36.990817 memdb@flush created L0@148 N·42220 S·811KiB "n:\x00..ail,v1629980":"n:\xff..ong,v1651806"
+13:50:36.993422 version@stat F·[1 1] S·2MiB[811KiB 1MiB] Sc·[0.25 0.01]
+13:50:37.006527 memdb@flush committed F·1 T·637.99245ms
+13:50:37.016820 journal@remove removed @144
+13:51:01.406029 table@compaction L0·1 -> L1·1 S·2MiB Q·1661443
+13:51:02.357717 table@build created L1@149 N·36232 S·1MiB "loc..seq,v644571":"version,v1"
+13:51:02.359255 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+13:51:02.369086 table@compaction committed F-1 S-991KiB Ke·0 D·47908 T·961.502422ms
+13:51:02.377000 table@remove removed @148
+13:51:02.386409 table@remove removed @146
+14:34:32.956471 memdb@flush N·33671 S·3MiB
+14:34:33.124155 memdb@flush created L0@151 N·33671 S·595KiB "n:\x00..ail,v1680287":"n:\xff..ong,v1661432"
+14:34:33.124474 version@stat F·[1 1] S·1MiB[595KiB 1MiB] Sc·[0.25 0.01]
+14:34:33.126655 memdb@flush committed F·1 T·169.195286ms
+14:34:33.129559 journal@remove removed @147
+14:35:09.759466 table@compaction L0·1 -> L1·1 S·1MiB Q·1695294
+14:35:10.026339 table@build created L1@152 N·39144 S·1MiB "loc..seq,v644571":"version,v1"
+14:35:10.026573 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+14:35:10.028435 table@compaction committed F-1 S-507KiB Ke·0 D·30759 T·268.12933ms
+14:35:10.030640 table@remove removed @151
+14:35:10.032395 table@remove removed @149
+15:13:28.430957 memdb@flush N·35563 S·3MiB
+15:13:28.900275 memdb@flush created L0@154 N·35563 S·650KiB "n:\x00..ing,v1725794":"n:\xff..ong,d1705287"
+15:13:28.901603 version@stat F·[1 1] S·1MiB[650KiB 1MiB] Sc·[0.25 0.01]
+15:13:28.907779 memdb@flush committed F·1 T·475.375436ms
+15:13:28.912634 journal@remove removed @150
+15:14:08.406547 table@compaction L0·1 -> L1·1 S·1MiB Q·1730947
+15:14:09.239234 table@build created L1@155 N·36343 S·1MiB "loc..seq,v644571":"version,v1"
+15:14:09.240422 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+15:14:09.246337 table@compaction committed F-1 S-720KiB Ke·0 D·38364 T·839.075007ms
+15:14:09.252038 table@remove removed @154
+15:14:09.257742 table@remove removed @152
+16:28:33.698252 memdb@flush N·37589 S·3MiB
+16:28:33.850589 memdb@flush created L0@157 N·37589 S·659KiB "n:\x00..ail,d1741287":"n:\xff..ail,v1752122"
+16:28:33.850902 version@stat F·[1 1] S·1MiB[659KiB 1MiB] Sc·[0.25 0.01]
+16:28:33.853170 memdb@flush committed F·1 T·154.370305ms
+16:28:33.856514 journal@remove removed @153
+16:29:40.193952 table@compaction L0·1 -> L1·1 S·1MiB Q·1768425
+16:29:40.533130 table@build created L1@158 N·39172 S·1MiB "loc..seq,v644571":"version,v1"
+16:29:40.533640 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+16:29:40.538761 table@compaction committed F-1 S-579KiB Ke·0 D·34760 T·344.011602ms
+16:29:40.541342 table@remove removed @157
+16:29:40.544034 table@remove removed @155
+17:37:13.527191 memdb@flush N·39046 S·3MiB
+17:37:13.698672 memdb@flush created L0@160 N·39046 S·704KiB "n:\x00..ail,v1770216":"n:\xff..ail,v1790069"
+17:37:13.699149 version@stat F·[1 1] S·2MiB[704KiB 1MiB] Sc·[0.25 0.01]
+17:37:13.702809 memdb@flush committed F·1 T·175.108608ms
+17:37:13.706012 journal@remove removed @156
+17:37:56.047821 table@compaction L0·1 -> L1·1 S·2MiB Q·1807299
+17:37:56.348270 table@build created L1@161 N·39617 S·1MiB "loc..seq,v644571":"version,v1"
+17:37:56.348561 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+17:37:56.351067 table@compaction committed F-1 S-690KiB Ke·0 D·38601 T·302.822647ms
+17:37:56.353487 table@remove removed @160
+17:37:56.356185 table@remove removed @158
+18:50:57.622177 memdb@flush N·43016 S·3MiB
+18:50:57.781657 memdb@flush created L0@163 N·43016 S·778KiB "n:\x00..ail,v1818222":"n:\xff..ail,v1839740"
+18:50:57.781993 version@stat F·[1 1] S·2MiB[778KiB 1MiB] Sc·[0.25 0.01]
+18:50:57.784780 memdb@flush committed F·1 T·162.089722ms
+18:50:57.787725 journal@remove removed @159
+18:51:27.437493 table@compaction L0·1 -> L1·1 S·2MiB Q·1850322
+18:51:27.691718 table@build created L1@164 N·36234 S·1MiB "loc..seq,v644571":"version,v1"
+18:51:27.692029 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+18:51:27.694489 table@compaction committed F-1 S-878KiB Ke·0 D·46399 T·256.705479ms
+18:51:27.697748 table@remove removed @163
+18:51:27.700438 table@remove removed @161
+=============== Oct 29, 2025 (UTC) ===============
+04:21:32.033773 memdb@flush N·39920 S·3MiB
+04:21:32.161770 memdb@flush created L0@166 N·39920 S·675KiB "n:\x00..ing,v1873295":"n:\xff..ail,v1850586"
+04:21:32.162051 version@stat F·[1 1] S·1MiB[675KiB 1MiB] Sc·[0.25 0.01]
+04:21:32.164418 memdb@flush committed F·1 T·129.791065ms
+04:21:32.166410 journal@remove removed @162
+04:22:27.904623 table@compaction L0·1 -> L1·1 S·1MiB Q·1890691
+04:22:28.193840 table@build created L1@167 N·40279 S·1MiB "loc..seq,v644571":"version,v1"
+04:22:28.194104 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+04:22:28.196322 table@compaction committed F-1 S-551KiB Ke·0 D·35875 T·291.355922ms
+04:22:28.198424 table@remove removed @166
+04:22:28.200609 table@remove removed @164
+07:07:54.061700 memdb@flush N·42274 S·3MiB
+07:07:54.608782 memdb@flush created L0@169 N·42274 S·759KiB "n:\x00..ail,v1903135":"n:\xff..ail,v1913360"
+07:07:54.610019 version@stat F·[1 1] S·2MiB[759KiB 1MiB] Sc·[0.25 0.01]
+07:07:54.617843 memdb@flush committed F·1 T·554.72108ms
+07:07:54.623780 journal@remove removed @165
+07:08:24.627956 table@compaction L0·1 -> L1·1 S·2MiB Q·1932783
+07:08:25.867691 table@build created L1@170 N·47956 S·1MiB "loc..seq,v644571":"version,v1"
+07:08:25.868579 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.02]
+07:08:25.875313 table@compaction committed F-1 S-541KiB Ke·0 D·34597 T·1.245823467s
+07:08:25.881242 table@remove removed @169
+07:08:25.886945 table@remove removed @167
+07:59:02.249513 memdb@flush N·35260 S·3MiB
+07:59:02.430989 memdb@flush created L0@172 N·35260 S·622KiB "n:\x00..ail,v1947566":"n:\xff..ail,v1940119"
+07:59:02.431343 version@stat F·[1 1] S·2MiB[622KiB 1MiB] Sc·[0.25 0.02]
+07:59:02.434273 memdb@flush committed F·1 T·183.723004ms
+07:59:02.438576 journal@remove removed @168
+07:59:38.724635 table@compaction L0·1 -> L1·1 S·2MiB Q·1968302
+07:59:39.163438 table@build created L1@173 N·50741 S·1MiB "loc..seq,v644571":"version,v1"
+07:59:39.163807 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.02]
+07:59:39.166459 table@compaction committed F-1 S-537KiB Ke·0 D·32475 T·441.164309ms
+07:59:39.168889 table@remove removed @172
+07:59:39.172675 table@remove removed @170
+16:30:36.836939 db@close closing
+16:30:36.852806 db@close done T·15.86226ms
+=============== Oct 31, 2025 (UTC) ===============
+11:31:12.456685 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+11:31:12.491409 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.02]
+11:31:12.493983 db@open opening
+11:31:12.501452 journal@recovery F·1
+11:31:12.522376 journal@recovery recovering @171
+11:31:13.683619 memdb@flush created L0@174 N·42005 S·827KiB "n:\x00..ing,d1989475":"n:\xff..ong,d2002968"
+11:31:13.701049 version@stat F·[1 1] S·2MiB[827KiB 1MiB] Sc·[0.25 0.02]
+11:31:13.764869 db@janitor F·5 G·1
+11:31:13.765530 db@janitor removing table-59
+11:31:13.770200 db@open done T·1.275419215s
+11:31:19.325334 db@close closing
+11:31:19.336841 db@close done T·11.494496ms
+=============== Oct 31, 2025 (UTC) ===============
+11:36:36.856989 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+11:36:36.888788 version@stat F·[1 1] S·2MiB[827KiB 1MiB] Sc·[0.25 0.02]
+11:36:36.891813 db@open opening
+11:36:36.904604 journal@recovery F·1
+11:36:36.926579 journal@recovery recovering @175
+11:36:36.949884 memdb@flush created L0@177 N·12 S·481B "loc..seq,v2009579":"n:\x7f..ong,v2009580"
+11:36:36.971272 version@stat F·[2 1] S·2MiB[828KiB 1MiB] Sc·[0.50 0.02]
+11:36:37.061865 db@janitor F·5 G·0
+11:36:37.063234 db@open done T·170.461175ms
+11:36:43.311073 db@close closing
+11:36:43.320643 db@close done T·9.563836ms
+=============== Oct 31, 2025 (UTC) ===============
+11:44:22.651961 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+11:44:22.682989 version@stat F·[2 1] S·2MiB[828KiB 1MiB] Sc·[0.50 0.02]
+11:44:22.684827 db@open opening
+11:44:22.694314 journal@recovery F·1
+11:44:22.709794 journal@recovery recovering @178
+11:44:22.724010 memdb@flush created L0@180 N·29 S·927B "loc..seq,v2009592":"n:m..ong,v2009593"
+11:44:22.744628 version@stat F·[3 1] S·2MiB[829KiB 1MiB] Sc·[0.75 0.02]
+11:44:22.810153 db@janitor F·6 G·0
+11:44:22.811297 db@open done T·125.818328ms
+11:44:22.944092 db@close closing
+11:44:22.960941 db@close done T·16.836282ms
+=============== Oct 31, 2025 (UTC) ===============
+14:11:17.361767 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+14:11:17.371295 version@stat F·[3 1] S·2MiB[829KiB 1MiB] Sc·[0.75 0.02]
+14:11:17.372131 db@open opening
+14:11:17.374227 journal@recovery F·1
+14:11:17.377816 journal@recovery recovering @181
+14:11:17.386155 memdb@flush created L0@183 N·1 S·159B "loc..seq,v2009622":"loc..seq,v2009622"
+14:11:17.391335 version@stat F·[4 1] S·2MiB[829KiB 1MiB] Sc·[1.00 0.02]
+14:11:17.419953 db@janitor F·7 G·0
+14:11:17.420403 db@open done T·47.977508ms
+14:11:17.420526 table@compaction L0·4 -> L1·1 S·2MiB Q·2009623
+14:11:18.163343 table@build created L1@186 N·40382 S·1MiB "loc..seq,v2009622":"version,v1"
+14:11:18.163857 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+14:11:18.168317 table@compaction committed F-4 S-1MiB Ke·0 D·52406 T·745.475186ms
+14:11:18.171997 table@remove removed @180
+14:11:18.175297 table@remove removed @177
+14:11:18.178331 table@remove removed @174
+14:11:18.181459 table@remove removed @173
+14:49:41.456700 db@close closing
+14:49:41.471636 db@close done T·14.924468ms
+=============== Oct 31, 2025 (UTC) ===============
+16:02:27.927845 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+16:02:27.938033 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.01]
+16:02:27.938782 db@open opening
+16:02:27.941152 journal@recovery F·1
+16:02:27.947583 journal@recovery recovering @184
+16:02:28.180398 memdb@flush created L0@187 N·19608 S·396KiB "loc..seq,v2009624":"n:\xff..ong,v2009668"
+16:02:28.187651 version@stat F·[1 1] S·1MiB[396KiB 1MiB] Sc·[0.25 0.01]
+16:02:28.217705 db@janitor F·5 G·1
+16:02:28.218067 db@janitor removing table-183
+16:02:28.219606 db@open done T·280.274283ms
+16:02:33.910135 table@compaction L0·1 -> L1·1 S·1MiB Q·2029280
+16:02:34.554720 table@build created L1@190 N·43593 S·1MiB "loc..seq,v2009624":"version,v1"
+16:02:34.555085 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.02]
+16:02:34.558708 table@compaction committed F-1 S-290KiB Ke·0 D·16397 T·648.02372ms
+16:02:34.562421 table@remove removed @186
+16:03:24.529059 db@close closing
+16:03:24.531308 db@close done T·2.246062ms
+=============== Oct 31, 2025 (UTC) ===============
+16:03:58.464449 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+16:03:58.475625 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.02]
+16:03:58.476417 db@open opening
+16:03:58.478811 journal@recovery F·1
+16:03:58.483452 journal@recovery recovering @188
+16:03:58.492372 memdb@flush created L0@191 N·307 S·9KiB "loc..seq,v2029233":"n:\xdf..ong,v2029417"
+16:03:58.498777 version@stat F·[1 1] S·1MiB[9KiB 1MiB] Sc·[0.25 0.02]
+16:03:58.532719 db@janitor F·5 G·1
+16:03:58.533195 db@janitor removing table-187
+16:03:58.535144 db@open done T·58.414875ms
+16:03:59.763963 table@compaction L0·1 -> L1·1 S·1MiB Q·2029541
+16:04:00.194195 table@build created L1@194 N·43725 S·1MiB "loc..seq,v2029233":"version,v1"
+16:04:00.194638 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.02]
+16:04:00.198881 table@compaction committed F-1 S-3KiB Ke·0 D·175 T·434.316146ms
+16:04:00.202270 table@remove removed @190
+16:04:00.773032 db@close closing
+16:04:00.776616 db@close done T·3.577807ms
+=============== Oct 31, 2025 (UTC) ===============
+16:17:01.280057 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+16:17:01.291384 version@stat F·[0 1] S·1MiB[0B 1MiB] Sc·[0.00 0.02]
+16:17:01.292752 db@open opening
+16:17:01.295570 journal@recovery F·1
+16:17:01.298849 journal@recovery recovering @192
+16:17:01.309428 memdb@flush created L0@195 N·1 S·159B "loc..seq,v2029541":"loc..seq,v2029541"
+16:17:01.315465 version@stat F·[1 1] S·1MiB[159B 1MiB] Sc·[0.25 0.02]
+16:17:01.352675 db@janitor F·5 G·1
+16:17:01.353016 db@janitor removing table-191
+16:17:01.355060 db@open done T·61.906988ms
+17:02:46.092793 db@close closing
+17:02:46.112514 db@close done T·19.648536ms

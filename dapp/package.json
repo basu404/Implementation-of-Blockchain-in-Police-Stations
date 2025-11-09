@@ -1,0 +1,29 @@
+{
+  "name": "police-quorum-dapp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compile": "node ./scripts/compile.js",
+    "deploy": "node ./scripts/deploy.js",
+    "deploy:node2": "node ./scripts/deploy.js --rpc=http://localhost:8546",
+    "deploy:node3": "node ./scripts/deploy.js --rpc=http://localhost:8547",
+    "fir:file": "node ./scripts/fir.js file",
+    "fir:get": "node ./scripts/fir.js get",
+    "fir:count": "node ./scripts/fir.js count",
+    "fir:file:node2": "node ./scripts/fir.js --rpc=http://localhost:8546 file",
+    "fir:get:node2": "node ./scripts/fir.js --rpc=http://localhost:8546 get",
+    "fir:count:node2": "node ./scripts/fir.js --rpc=http://localhost:8546 count",
+    "fir:file:node3": "node ./scripts/fir.js --rpc=http://localhost:8547 file",
+    "fir:get:node3": "node ./scripts/fir.js --rpc=http://localhost:8547 get",
+    "fir:count:node3": "node ./scripts/fir.js --rpc=http://localhost:8547 count",
+    "start:web": "node ./scripts/serve.js"
+  },
+  "dependencies": {
+    "web3": "4.13.0",
+    "ethers": "6.13.2"
+  },
+  "devDependencies": {
+    "solc": "0.8.26"
+  }
+}

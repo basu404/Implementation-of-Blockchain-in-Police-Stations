@@ -1,0 +1,520 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DigitalFIR DApp</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <style>
+      body { font-family: system-ui, Arial, sans-serif; margin: 0; background:#0b1220; color:#e6edf3; }
+      header { padding: 16px 20px; background:#121d32; display:flex; justify-content:space-between; align-items:center; }
+      h1 { font-size: 18px; margin: 0; }
+      main { padding: 20px; max-width: 960px; margin: 0 auto; }
+      section { background:#0f182b; border:1px solid #1e2a44; border-radius: 10px; padding:16px; margin-bottom:16px; }
+      label { display:block; margin:8px 0 4px; font-size: 13px; color:#9bb1d6; }
+      input, select { width:100%; padding:10px; border-radius:8px; border:1px solid #1e2a44; background:#081024; color:#e6edf3; }
+      button { background:#2b5cff; color:white; border:none; padding:10px 14px; border-radius:8px; cursor:pointer; }
+      button:disabled { opacity: 0.6; cursor: not-allowed; }
+      .row { display:flex; gap:12px; flex-wrap:wrap; }
+      .col { flex:1 1 280px; }
+      table { width:100%; border-collapse: collapse; }
+      th, td { border-bottom:1px solid #1e2a44; padding:8px; text-align:left; font-size:14px; }
+      .muted { color:#9bb1d6; font-size:12px; }
+      a { color:#6eb6ff; }
+      /* Simple modal styles */
+      .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; z-index:1000; }
+      .modal { background:#0f182b; border:1px solid #1e2a44; border-radius:12px; width:min(720px, 92vw); max-height:90vh; overflow:auto; padding:16px; }
+      .modal h3 { margin: 0 0 8px 0; }
+    </style>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script crossorigin src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>DigitalFIR</h1>
+      <div id="wallet"></div>
+    </header>
+    <main>
+      <div id="app"></div>
+    </main>
+
+    <script type="text/babel">
+  const { useEffect, useMemo, useState } = React;
+
+      const DEFAULT_RPCS = [
+        'http://localhost:8545',
+        'http://localhost:8546',
+        'http://localhost:8547',
+      ];
+
+      function useAbi() {
+        const [abi, setAbi] = useState(null);
+        useEffect(() => {
+          fetch('../deployments/DigitalFIR.abi.json').then(r => r.json()).then(setAbi).catch(() => setAbi(null));
+        }, []);
+        return abi;
+      }
+
+      function Wallet() {
+        const [account, setAccount] = useState(null);
+        const [chainId, setChainId] = useState(null);
+
+        useEffect(() => {
+          if (!window.ethereum) return;
+          window.ethereum.request({ method: 'eth_accounts' }).then((accs) => {
+            if (accs && accs[0]) setAccount(accs[0]);
+          });
+          window.ethereum.request({ method: 'eth_chainId' }).then(setChainId).catch(() => {});
+          const handler = (accs) => setAccount(accs[0] || null);
+          const chainHandler = (cid) => setChainId(cid);
+          window.ethereum.on?.('accountsChanged', handler);
+          window.ethereum.on?.('chainChanged', chainHandler);
+          return () => {
+            window.ethereum?.removeListener?.('accountsChanged', handler);
+            window.ethereum?.removeListener?.('chainChanged', chainHandler);
+          };
+        }, []);
+
+        const connect = async () => {
+          if (!window.ethereum) { alert('MetaMask not found'); return; }
+          const accs = await window.ethereum.request({ method: 'eth_requestAccounts' });
+          setAccount(accs[0]);
+          const cid = await window.ethereum.request({ method: 'eth_chainId' }).catch(() => null);
+          setChainId(cid);
+        };
+
+        return (
+          <div>
+            {account ? (
+              <div className="muted">Connected: {account.slice(0,6)}…{account.slice(-4)} {chainId && `(chain ${parseInt(chainId,16)})`}</div>
+            ) : (
+              <button onClick={connect}>Connect Wallet</button>
+            )}
+          </div>
+        );
+      }
+
+      function App() {
+  const abi = useAbi();
+        // role can be 'police' | 'court'
+        const [role, setRole] = useState(() => localStorage.getItem('fir.role') || '');
+        const [boundRpc, setBoundRpc] = useState(() => localStorage.getItem('fir.boundRpc') || '');
+        const [rpc, setRpc] = useState(() => (localStorage.getItem('fir.boundRpc') || DEFAULT_RPCS[0]));
+  const [address, setAddress] = useState('');
+  const [status, setStatus] = useState('');
+  const [count, setCount] = useState(null);
+  const [firs, setFirs] = useState([]);
+  const [name, setName] = useState('');
+  const [details, setDetails] = useState('');
+  const [info, setInfo] = useState('');
+  const [evidenceFile, setEvidenceFile] = useState(null);
+  const [evidenceBytes, setEvidenceBytes] = useState(null); // Uint8Array or null (compressed)
+  const [evidencePreview, setEvidencePreview] = useState(''); // data URL for preview (compressed)
+  const [selected, setSelected] = useState(null); // FIR selected for modal
+
+        // Persist role and binding
+        useEffect(() => {
+          if (role) localStorage.setItem('fir.role', role); else localStorage.removeItem('fir.role');
+        }, [role]);
+        useEffect(() => {
+          if (boundRpc) localStorage.setItem('fir.boundRpc', boundRpc); else localStorage.removeItem('fir.boundRpc');
+        }, [boundRpc]);
+        useEffect(() => {
+          if (role === 'police' && boundRpc) setRpc(boundRpc);
+        }, [role, boundRpc]);
+
+  // Reads: prefer MetaMask provider if present and on chain 10; otherwise use a proxied JsonRpcProvider to avoid CORS
+
+        // Always read through the selected RPC via the local proxy to avoid CORS and MetaMask network mixups
+        const readProvider = useMemo(() => {
+          const proxied = `${location.origin}/rpc?url=${encodeURIComponent(rpc)}`;
+          return new ethers.JsonRpcProvider(proxied);
+        }, [rpc]);
+
+        const readContract = useMemo(() => {
+          try {
+            if (!abi || !address) return null;
+            return new ethers.Contract(address.trim(), abi, readProvider);
+          } catch (e) { return null; }
+        }, [abi, address, readProvider]);
+
+        const refresh = async () => {
+          if (!readContract) return;
+          try {
+            // Sanity check: ensure there is code at the address for the selected RPC
+            const code = await readProvider.getCode(address.trim());
+            if (!code || code === '0x') {
+              setStatus('No contract found at this address for the selected RPC. Click "Load saved" or paste the correct address.');
+              setCount(null); setFirs([]);
+              return;
+            }
+
+            const c = await readContract.firCount();
+            setCount(Number(c));
+            const ids = Array.from({ length: Number(c) }, (_, i) => i + 1).slice(-10);
+            const rows = [];
+            for (const id of ids) {
+              const fir = await readContract.getFIR(id);
+              // fir.evidence may be hex string (0x) or Uint8Array depending on ethers encode
+              const evidence = (typeof fir.evidence === 'string') ? fir.evidence : (fir.evidence?.buffer ? ethers.hexlify(fir.evidence) : '0x');
+              rows.push({ id: Number(fir.id), complainant: fir.complainant, details: fir.details, timestamp: Number(fir.timestamp), filedBy: fir.filedBy, evidence, contentType: fir.contentType || '' });
+            }
+            setFirs(rows.reverse());
+            setStatus('');
+          } catch (e) {
+            setStatus('Read failed: ' + (e?.message || e));
+          }
+        };
+
+        const dataUrlToBytes = (dataUrl) => {
+          const base64 = dataUrl.split(',')[1] || '';
+          const bin = atob(base64);
+          const len = bin.length;
+          const bytes = new Uint8Array(len);
+          for (let i=0;i<len;i++) bytes[i] = bin.charCodeAt(i);
+          return bytes;
+        };
+
+        const loadImage = (src) => new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = src;
+        });
+
+        const compressImage = async (file, { maxDim=320, targetBytes=6000, startQ=0.7, minQ=0.4 }) => {
+          const fileUrl = URL.createObjectURL(file);
+          try {
+            const img = await loadImage(fileUrl);
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            let q = startQ;
+            let dataUrl = canvas.toDataURL('image/jpeg', q);
+            let bytes = dataUrlToBytes(dataUrl);
+            while (bytes.length > targetBytes && q > minQ) {
+              q = Math.max(minQ, q - 0.05);
+              dataUrl = canvas.toDataURL('image/jpeg', q);
+              bytes = dataUrlToBytes(dataUrl);
+            }
+            return { dataUrl, bytes, contentType: 'image/jpeg' };
+          } finally {
+            URL.revokeObjectURL(fileUrl);
+          }
+        };
+
+        const onPickEvidence = async (file) => {
+          setEvidenceFile(file || null);
+          setEvidenceBytes(null);
+          setEvidencePreview('');
+          if (!file) return;
+          if (!file.type.startsWith('image/')) {
+            alert('Please select an image file.');
+            return;
+          }
+          try {
+            const { dataUrl, bytes, contentType } = await compressImage(file, { maxDim: 320, targetBytes: 6000 });
+            if (bytes.length > 6000) {
+              alert('Compressed image is still too large for on-chain storage. Please choose a smaller image.');
+              return;
+            }
+            setEvidenceBytes(bytes);
+            setEvidencePreview(dataUrl);
+          } catch (e) {
+            alert('Failed to process image: ' + (e?.message || e));
+          }
+        };
+
+        const addNetwork = async () => {
+          if (!window.ethereum) { alert('MetaMask not found'); return; }
+          try {
+            const name = rpc.includes('8545') ? 'Police Quorum Local (Node1)'
+                       : rpc.includes('8546') ? 'Police Quorum Local (Node2)'
+                       : rpc.includes('8547') ? 'Police Quorum Local (Node3)'
+                       : 'Police Quorum Local';
+            await window.ethereum.request({
+              method: 'wallet_addEthereumChain',
+              params: [{
+                chainId: '0xa',
+                chainName: name,
+                rpcUrls: [rpc],
+                nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
+                blockExplorerUrls: []
+              }]
+            });
+          } catch (e) {
+            alert('Add network failed: ' + (e?.message || e));
+          }
+        };
+
+        const switchNetwork = async () => {
+          if (!window.ethereum) { alert('MetaMask not found'); return; }
+          try {
+            await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0xa' }] });
+          } catch (e) {
+            if (e && e.code === 4902) {
+              // chain not added yet; try to add then switch
+              await addNetwork();
+              try { await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0xa' }] }); } catch {}
+            } else {
+              alert('Switch network failed: ' + (e?.message || e));
+            }
+          }
+        };
+
+        const tryLoadAddress = async () => {
+          try {
+            const res = await fetch('../deployments/addresses.json');
+            const json = await res.json();
+            const addr = json[rpc];
+            if (addr) setAddress(addr); else alert('No address saved for this RPC. Deploy first or enter manually.');
+          } catch (e) {
+            alert('Could not load addresses.json. Enter address manually.');
+          }
+        };
+
+        const handleSelectRole = (r) => {
+          setRole(r);
+          setStatus('');
+          if (r === 'court') {
+            setBoundRpc('');
+          }
+        };
+
+        const bindToNode = async (nodeRpc) => {
+          setBoundRpc(nodeRpc);
+          setRpc(nodeRpc);
+          await tryLoadAddress();
+          setStatus('Bound to node: ' + nodeRpc + '. Ensure MetaMask network RPC matches this node for sending.');
+        };
+
+        const fileFIR = async () => {
+          if (!abi) return alert('ABI not loaded');
+          if (!address) return alert('Enter contract address');
+          if (!window.ethereum) return alert('MetaMask not found');
+          try {
+            setStatus('Requesting signature…');
+            const ethProvider = new ethers.BrowserProvider(window.ethereum);
+            const signer = await ethProvider.getSigner();
+            const contract = new ethers.Contract(address, abi, signer);
+            let tx;
+            if (evidenceBytes && evidenceBytes.length) {
+              const ct = evidenceFile?.type || '';
+              // set a higher gasLimit for larger calldata
+              tx = await contract.fileFIRWithEvidence(name || 'Unknown', details || '', evidenceBytes, ct, { gasLimit: 7000000 });
+            } else {
+              tx = await contract.fileFIR(name || 'Unknown', details || '');
+            }
+            setStatus('Sending tx: ' + tx.hash);
+            await tx.wait();
+            setStatus('Filed. Tx: ' + tx.hash);
+            setName(''); setDetails('');
+            setEvidenceFile(null); setEvidenceBytes(null); setEvidencePreview('');
+            await refresh();
+          } catch (e) {
+            setStatus('File failed: ' + (e?.message || e));
+          }
+        };
+
+        useEffect(() => { if (readContract) refresh(); }, [readContract]);
+
+        // If opened via file://, try to auto-redirect to localhost server to avoid CORS/MetaMask issues
+        useEffect(() => {
+          if (location.protocol !== 'http:' && location.protocol !== 'https:') {
+            const target = 'http://localhost:5180/web/index.html';
+            try { setStatus('Opening local server URL: ' + target); } catch {}
+            location.href = target;
+          }
+        }, []);
+
+        return (
+          <>
+            {role && (
+              <div className="muted" style={{marginBottom:8}}>
+                Role: {role==='police' ? 'Police Station' : 'Court'}
+                <button style={{marginLeft:8, background:'#6b7280'}} onClick={()=>{ setRole(''); setBoundRpc(''); setStatus('Role cleared.'); }}>Change role</button>
+              </div>
+            )}
+
+            {!role && (
+              <section>
+                <h3 style={{marginTop:0}}>Choose your role</h3>
+                <div style={{display:'flex', gap:12, flexWrap:'wrap'}}>
+                  <button onClick={()=>handleSelectRole('police')}>Police Station</button>
+                  <button onClick={()=>handleSelectRole('court')} style={{background:'#384d7a'}}>Court</button>
+                </div>
+                <div className="muted" style={{marginTop:8}}>Police Station is restricted to a single node’s FIRs. Court can view any node.</div>
+              </section>
+            )}
+
+            {role === 'police' && !boundRpc && (
+              <section>
+                <h3 style={{marginTop:0}}>Bind to a node</h3>
+                <div className="row">
+                  <div className="col">
+                    <label>Select Node</label>
+                    <select value={rpc} onChange={(e)=>setRpc(e.target.value)}>
+                      {DEFAULT_RPCS.map(u => <option key={u} value={u}>{u}</option>)}
+                    </select>
+                  </div>
+                </div>
+                <div style={{marginTop:12}}>
+                  <button onClick={()=>bindToNode(rpc)}>Bind this MetaMask session to selected node</button>
+                </div>
+                <div className="muted" style={{marginTop:8}}>After binding, reads are restricted to this node and the RPC picker is disabled.</div>
+              </section>
+            )}
+
+            <section>
+              <div className="row">
+                <div className="col">
+                  <label>RPC Node</label>
+                  <select value={rpc} onChange={(e)=>setRpc(e.target.value)} disabled={role==='police' && !!boundRpc}>
+                    {DEFAULT_RPCS.map(u => <option key={u} value={u}>{u}</option>)}
+                  </select>
+                  {role==='police' && boundRpc && (
+                    <div className="muted">
+                      Bound as Police Station to: {boundRpc}
+                      <button style={{marginLeft:8, background:'#6b7280'}} onClick={()=>{ setBoundRpc(''); setStatus('Binding cleared. Choose a node again.'); }}>Change node</button>
+                      <button style={{marginLeft:8, background:'#8b0000'}} onClick={()=>{ setRole(''); setBoundRpc(''); setStatus('Role cleared.'); }}>Change role</button>
+                    </div>
+                  )}
+                </div>
+                <div className="col">
+                  <label>Contract address</label>
+                  <div style={{display:'flex', gap:8}}>
+                    <input value={address} onChange={(e)=>setAddress(e.target.value)} placeholder="0x…" />
+                    <button onClick={tryLoadAddress}>Load saved</button>
+                  </div>
+                  <div className="muted">Uses ../deployments/addresses.json mapping per RPC.</div>
+                </div>
+              </div>
+              <div style={{marginTop:8, display:'flex', gap:8, flexWrap:'wrap'}}>
+                <button onClick={addNetwork} style={{background:'#1f8b4c'}}>Add selected RPC to MetaMask</button>
+                <button onClick={switchNetwork} style={{background:'#805ad5'}}>Switch MetaMask to Chain 10</button>
+                {!window.ethereum && (
+                  <a href="https://metamask.io/" target="_blank" rel="noreferrer">Install MetaMask</a>
+                )}
+              </div>
+              <div className="muted" style={{marginTop:8}}>
+                Reading from: {rpc}
+              </div>
+              {status && <div style={{marginTop:8}} className="muted">{status}</div>}
+            </section>
+
+            <section>
+              <h3 style={{marginTop:0}}>File a new FIR</h3>
+              <div className="row">
+                <div className="col">
+                  <label>Complainant</label>
+                  <input value={name} onChange={e=>setName(e.target.value)} placeholder="Name" />
+                </div>
+                <div className="col">
+                  <label>Details</label>
+                  <input value={details} onChange={e=>setDetails(e.target.value)} placeholder="Description" />
+                </div>
+              </div>
+              <div className="row" style={{marginTop:12}}>
+                <div className="col">
+                  <label>Evidence image (optional; on-chain thumbnail ≈ ≤ 6 KB)</label>
+                  <input type="file" accept="image/*" onChange={(e)=>onPickEvidence(e.target.files?.[0] || null)} />
+                  {evidencePreview && (
+                    <div style={{marginTop:8}}>
+                      <div className="muted">Selected: {evidenceFile?.name} (stored as compressed JPEG thumbnail)</div>
+                      <img src={evidencePreview} alt="evidence preview" style={{maxWidth:'200px', borderRadius:8, border:'1px solid #1e2a44', marginTop:6}} />
+                    </div>
+                  )}
+                </div>
+              </div>
+              <div style={{marginTop:12, display:'flex', gap:8}}>
+                <button onClick={fileFIR}>File FIR (MetaMask)</button>
+                <button onClick={refresh} style={{background:'#384d7a'}}>Refresh</button>
+              </div>
+              <div className="muted" style={{marginTop:8}}>Writes use MetaMask signer. Reads use the selected RPC node.</div>
+            </section>
+
+            <section>
+              <h3 style={{marginTop:0}}>Recent FIRs {count!=null && <span className="muted">(total {count})</span>}</h3>
+              <table>
+                <thead><tr><th>ID</th><th>Complainant</th><th>Details</th><th>Filed By</th><th>Timestamp</th></tr></thead>
+                <tbody>
+                  {firs.map(row => (
+                    <tr key={row.id} style={{cursor:'pointer'}} onClick={()=>setSelected(row)} title="Click to view details">
+                      <td>{row.id}</td>
+                      <td>{row.complainant}</td>
+                      <td>{row.details}</td>
+                      <td><span className="muted">{row.filedBy.slice(0,8)}…{row.filedBy.slice(-6)}</span></td>
+                      <td>{new Date(row.timestamp*1000).toLocaleString()}</td>
+                    </tr>
+                  ))}
+                  {(!firs || !firs.length) && (
+                    <tr><td colSpan="5" className="muted">No data yet. Ensure address is set and chain is running.</td></tr>
+                  )}
+                </tbody>
+              </table>
+            </section>
+
+            {selected && (
+              <div className="modal-backdrop" onClick={()=>{ setSelected(null); }}>
+                <div className="modal" onClick={(e)=>e.stopPropagation()}>
+                  <h3>FIR #{selected.id}</h3>
+                  <div className="muted" style={{marginBottom:12}}>Filed on {new Date(selected.timestamp*1000).toLocaleString()} by {selected.filedBy}</div>
+                  <div className="row">
+                    <div className="col">
+                      <label>Complainant</label>
+                      <div>{selected.complainant}</div>
+                    </div>
+                    <div className="col">
+                      <label>Details</label>
+                      <div>{selected.details}</div>
+                    </div>
+                  </div>
+                  <div style={{marginTop:12}}>
+                    <label>Evidence</label>
+                    {selected.evidence && selected.evidence !== '0x' ? (
+                      <EvidenceImage hex={selected.evidence} contentType={selected.contentType} />
+                    ) : (
+                      <div className="muted">No evidence attached</div>
+                    )}
+                  </div>
+                  <div style={{marginTop:16, display:'flex', justifyContent:'flex-end'}}>
+                    <button style={{background:'#6b7280'}} onClick={()=>{ setSelected(null); }}>Close</button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </>
+        );
+      }
+
+      function EvidenceImage({ hex, contentType }) {
+        const url = React.useMemo(() => {
+          try {
+            const bytes = ethers.getBytes(hex);
+            const blob = new Blob([bytes], { type: contentType || 'application/octet-stream' });
+            return URL.createObjectURL(blob);
+          } catch (e) {
+            return '';
+          }
+        }, [hex, contentType]);
+        React.useEffect(() => {
+          return () => { if (url) URL.revokeObjectURL(url); };
+        }, [url]);
+        if (!url) return <div className="muted">Failed to render evidence</div>;
+        if ((contentType||'').startsWith('image/')) {
+          return <img src={url} alt="evidence" style={{maxWidth:'100%', border:'1px solid #1e2a44', borderRadius:8}} />;
+        }
+        return <a href={url} download={`evidence_${Date.now()}`}>Download evidence</a>;
+      }
+
+      ReactDOM.createRoot(document.getElementById('wallet')).render(<Wallet />);
+      ReactDOM.createRoot(document.getElementById('app')).render(<App />);
+    </script>
+  </body>
+  </html>

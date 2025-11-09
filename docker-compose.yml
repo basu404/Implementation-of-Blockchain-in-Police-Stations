@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  node1:
+    image: quorumengineering/quorum:latest
+    container_name: node1
+    volumes:
+      - ./node1:/qdata
+      - ./genesis.json:/qdata/genesis.json
+      - ./node1/static-nodes.json:/qdata/static-nodes.json
+    ports:
+      - "8545:8545"   # HTTP RPC
+      - "30301:30303" # P2P
+    entrypoint:
+      - sh
+      - -c
+      - |
+        geth --datadir /qdata init /qdata/genesis.json && \
+        geth --datadir /qdata --networkid 10 --syncmode full \
+          --http --http.addr 0.0.0.0 --http.port 8545 \
+          --http.corsdomain "*" --http.vhosts "*" \
+          --http.api admin,eth,net,web3,personal,clique \
+          --port 30303 --nat=none --verbosity 3 \
+          --unlock 0x47fD052d21496cfdb387737f5300bc76f3E66fbb --password /qdata/password.txt \
+          --allow-insecure-unlock --mine --miner.etherbase 0x47fD052d21496cfdb387737f5300bc76f3E66fbb --miner.threads 1 --miner.gaslimit 8000000
+
+  node2:
+    image: quorumengineering/quorum:latest
+    container_name: node2
+    volumes:
+      - ./node2:/qdata
+      - ./genesis.json:/qdata/genesis.json
+      - ./node2/static-nodes.json:/qdata/static-nodes.json
+    ports:
+      - "8546:8545"
+      - "30302:30303"
+    entrypoint:
+      - sh
+      - -c
+      - |
+        geth --datadir /qdata init /qdata/genesis.json && \
+        geth --datadir /qdata --networkid 10 --syncmode full \
+          --http --http.addr 0.0.0.0 --http.port 8545 \
+          --http.corsdomain "*" --http.vhosts "*" \
+          --http.api admin,eth,net,web3,personal,clique \
+          --port 30303 --nat=none --verbosity 3 \
+          --unlock 0x976Bb67aD97E8dfE8EebE24131ceFd6c22F72670 --password /qdata/password.txt \
+          --allow-insecure-unlock --mine --miner.etherbase 0x976Bb67aD97E8dfE8EebE24131ceFd6c22F72670 --miner.threads 1 --miner.gaslimit 8000000
+
+  node3:
+    image: quorumengineering/quorum:latest
+    container_name: node3
+    volumes:
+      - ./node3:/qdata
+      - ./genesis.json:/qdata/genesis.json
+      - ./node3/static-nodes.json:/qdata/static-nodes.json
+    ports:
+      - "8547:8545"
+      - "30303:30303"
+    entrypoint:
+      - sh
+      - -c
+      - |
+        geth --datadir /qdata init /qdata/genesis.json && \
+        geth --datadir /qdata --networkid 10 --syncmode full \
+          --http --http.addr 0.0.0.0 --http.port 8545 \
+          --http.corsdomain "*" --http.vhosts "*" \
+          --http.api admin,eth,net,web3,personal,clique \
+          --port 30303 --nat=none --verbosity 3 \
+          --unlock 0x43DDe0c0FF94C053D6b67CFFB4E98aE001419E5e --password /qdata/password.txt \
+          --allow-insecure-unlock --mine --miner.etherbase 0x43DDe0c0FF94C053D6b67CFFB4E98aE001419E5e --miner.threads 1 --miner.gaslimit 8000000
